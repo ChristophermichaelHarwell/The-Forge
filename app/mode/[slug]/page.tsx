@@ -268,20 +268,20 @@ useEffect(() => {
 
       setMessages((prev) => [...prev, assistantMessage].slice(-12));
     } catch (err) {
-      const message =
-        err instanceof Error ? err.message : "Unable to get a response.";
-      setError(message);
+  const message =
+    err instanceof Error ? err.message : "Unable to get a response.";
+  setError(message);
 
-      setMessages((prev) =>
-        [
-          ...prev,
-          {
-            role: "assistant",
-            content: "Something went wrong. Try again.",
-          },
-        ].slice(-12)
-      );
-    } finally {
+  setMessages((prev) =>
+    [
+      ...prev,
+      {
+        role: "assistant" as const,
+        content: "Something went wrong. Try again.",
+      },
+    ].slice(-12)
+  );
+} finally {
       setLoading(false);
       requestAnimationFrame(() => {
         textareaRef.current?.focus();
